@@ -13,7 +13,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/applications", applicationRoutes);
-app.use(errorMiddleware);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -21,6 +20,14 @@ app.get("/api/health", (req, res) => {
     message: "PlacementTrack API is running"
   });
 });
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API route not found"
+  });
+});
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
 
