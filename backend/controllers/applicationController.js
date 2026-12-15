@@ -1,4 +1,5 @@
 
+import mongoose from "mongoose";
 import Application from "../models/Application.js";
 
 const ALLOWED_FIELDS = [
@@ -55,6 +56,13 @@ export const createApplication = async (req, res, next) => {
 // Update an application
 export const updateApplication = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid application ID"
+      });
+    }
+
     const application = await Application.findByIdAndUpdate(
       req.params.id,
       whitelistFields(req.body),
@@ -83,6 +91,13 @@ export const updateApplication = async (req, res, next) => {
 // Delete an application
 export const deleteApplication = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid application ID"
+      });
+    }
+
     const application = await Application.findByIdAndDelete(
       req.params.id
     );
