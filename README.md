@@ -10,6 +10,14 @@ During placement preparation, students often apply to several companies and find
 
 PlacementTrack provides a centralized dashboard where users can manage their applications, monitor their progress, and keep track of important recruitment information.
 
+## Application Preview
+
+### PlacementTrack Dashboard
+
+The dashboard provides a centralized view of job applications, application statistics, recruitment statuses, and deadlines.
+
+![PlacementTrack Dashboard](docs/screenshots/dashboard.png)
+
 ## 2. Key Features
 
 - **Dashboard:** View application statistics and track overall application progress.
