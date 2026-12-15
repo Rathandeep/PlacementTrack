@@ -12,7 +12,7 @@ Repositories: rathandeep/placementtrack
 ## Tasks
 
 - [x] Whitelist fields in create and update controller
-- [ ] Validate MongoDB ObjectIds in update and delete
+- [x] Validate MongoDB ObjectIds in update and delete
 - [ ] Improve centralized error handling
 - [ ] Add 404 handler for unknown API routes
 
