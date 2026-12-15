@@ -1,0 +1,19 @@
+
+{
+  "name": "placementtrack-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "KEEP_YOUR_INSTALLED_VERSION",
+    "dotenv": "KEEP_YOUR_INSTALLED_VERSION",
+    "express": "KEEP_YOUR_INSTALLED_VERSION",
+    "mongoose": "KEEP_YOUR_INSTALLED_VERSION"
+  },
+  "devDependencies": {
+    "nodemon": "KEEP_YOUR_INSTALLED_VERSION"
+  }
+}
