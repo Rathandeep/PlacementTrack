@@ -14,7 +14,7 @@ Repositories: rathandeep/placementtrack
 - [x] Whitelist fields in create and update controller
 - [x] Validate MongoDB ObjectIds in update and delete
 - [x] Improve centralized error handling
-- [ ] Add 404 handler for unknown API routes
+- [x] Add 404 handler for unknown API routes
 
 ---
 
