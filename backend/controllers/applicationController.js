@@ -1,6 +1,26 @@
 
 import Application from "../models/Application.js";
 
+const ALLOWED_FIELDS = [
+  "company",
+  "role",
+  "location",
+  "package",
+  "status",
+  "deadline",
+  "notes"
+];
+
+const whitelistFields = (body) => {
+  const payload = {};
+  for (const field of ALLOWED_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(body, field)) {
+      payload[field] = body[field];
+    }
+  }
+  return payload;
+};
+
 // Get all applications
 export const getApplications = async (req, res, next) => {
   try {
@@ -21,7 +41,7 @@ export const getApplications = async (req, res, next) => {
 // Create an application
 export const createApplication = async (req, res, next) => {
   try {
-    const application = await Application.create(req.body);
+    const application = await Application.create(whitelistFields(req.body));
 
     res.status(201).json({
       success: true,
@@ -37,7 +57,7 @@ export const updateApplication = async (req, res, next) => {
   try {
     const application = await Application.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      whitelistFields(req.body),
       {
         new: true,
         runValidators: true
